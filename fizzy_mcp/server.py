@@ -3,6 +3,8 @@
 Environment variables:
     FIZZY_ACCESS_TOKEN: Personal access token from fizzy.do
     FIZZY_ACCOUNT_SLUG: Account slug (numeric ID from your Fizzy URL)
+    FIZZY_BASE_URL: Base URL of Fizzy instance. Defaults to https://app.fizzy.do.
+                    Set this to point at a self-hosted Fizzy.
 """
 
 import os
@@ -10,7 +12,8 @@ import os
 import httpx
 from mcp.server.fastmcp import FastMCP
 
-BASE_URL = "https://app.fizzy.do"
+DEFAULT_BASE_URL = "https://app.fizzy.do"
+BASE_URL = os.environ.get("FIZZY_BASE_URL", DEFAULT_BASE_URL).rstrip("/")
 TOKEN = os.environ.get("FIZZY_ACCESS_TOKEN", "")
 ACCOUNT_SLUG = os.environ.get("FIZZY_ACCOUNT_SLUG", "")
 

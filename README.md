@@ -14,6 +14,8 @@ Find your **account slug** — it's the number in your Fizzy URL: `app.fizzy.do/
 
 ### 2. Configure
 
+Optional: set `FIZZY_BASE_URL` to point at a self-hosted Fizzy instance (e.g. `https://fizzy.example.com`). Defaults to `https://app.fizzy.do`.
+
 #### Claude Code
 
 Add to your project's `.mcp.json`:
